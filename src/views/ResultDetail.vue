@@ -17,6 +17,7 @@ import { ElMessage } from 'element-plus';
 import { useI18n } from 'vue-i18n';
 import StepLog from '../components/StepLog.vue';
 import axios from '../http/axios';
+import { readPerfEvents, summarizePerformance } from '../utils/reportPerformance.mjs';
 import IOSPerfChart from '../components/IOSPerfChart.vue';
 
 import AndroidPerfChart from '../components/AndroidPerfChart.vue';
@@ -160,20 +161,39 @@ const clearPerfmon = () => {
   procFps.value = [];
   procThread.value = [];
 };
+const perfSummary = ref(null);
+const perfLifecycle = ref(null);
+let perfRequest = 0;
 const getPerform = () => {
-  axios
-    .get('/controller/resultDetail/listAll', {
-      params: {
-        caseId: caseId.value,
-        resultId: route.params.resultId,
-        deviceId: deviceId.value,
-        type: 'perform',
-      },
-    })
+  const request = ++perfRequest;
+  const key = [route.params.resultId, caseId.value, deviceId.value].join('-');
+  const isCurrent = () => request === perfRequest &&
+    key === [route.params.resultId, caseId.value, deviceId.value].join('-');
+  perfSummary.value = null;
+  perfLifecycle.value = null;
+  const readDetails = (detailType) => axios.get('/controller/resultDetail/listAll', {
+    params: { resultId: route.params.resultId, caseId: caseId.value, deviceId: deviceId.value, type: detailType },
+  });
+  readDetails('perfStatus').then(resp => {
+    if (!isCurrent()) return;
+    perfLifecycle.value = resp.code === 2000 && Array.isArray(resp.data)
+      ? { key, events: readPerfEvents(resp.data) }
+      : { key, error: true };
+  }, () => {
+    if (isCurrent()) perfLifecycle.value = { key, error: true };
+  });
+  readDetails('perform')
     .then(async (resp) => {
+      if (!isCurrent()) return;
+      if (resp.code !== 2000 || !Array.isArray(resp.data)) {
+        perfSummary.value = { key, error: true };
+        return;
+      }
+      const { total, counts, records, unreadable } = summarizePerformance(resp.data, lastDevice.value.platform);
+      perfSummary.value = { key, total, counts, unreadable };
       await clearPerfmon();
-      for (const i in resp.data) {
-        const r = JSON.parse(resp.data[i].log);
+      if (!isCurrent()) return;
+      for (const r of records) {
         if (r.type) {
           if (r.type === 'sys_cpu') {
             cpu.value.push(r);
@@ -227,8 +247,8 @@ const getPerform = () => {
 
       if (lastDevice.value.platform === 1) {
         const key = `${route.params.resultId}-${caseId.value}-${deviceId.value}-androidPerfChart`;
-        for (const i in resp.data) {
-          const r = JSON.parse(resp.data[i].log);
+        androidPerfChartMap[key].clearPerf();
+        for (const r of records) {
           if (!r.type){
             if (r.process) {
               if (r.process.cpuInfo) {
@@ -276,6 +296,8 @@ const getPerform = () => {
         iosPerfChartMap[key].printPerfCpu();
         iosPerfChartMap[key].printPerfMem();
       }
+    }, () => {
+      if (isCurrent()) perfSummary.value = { key, error: true };
     });
 };
 const setRef = (el, key) => {
@@ -626,6 +648,27 @@ onUnmounted(() => {
                 :label="$t('resultDetailTS.page.performanceInfo')"
                 name="perform"
               >
+                <section v-if="perfLifecycle?.key === [route.params.resultId, c['case'].id, d.id].join('-')" aria-live="polite">
+                  <strong>{{ $t('perf.lifecycle.title') }}</strong>
+                  <p v-if="perfLifecycle.error">{{ $t('perf.lifecycle.readError') }}</p>
+                  <p v-else-if="!perfLifecycle.events.length">{{ $t('perf.lifecycle.noEvidence') }}</p>
+                  <ul v-else>
+                    <li v-for="event in perfLifecycle.events" :key="event.id">
+                      {{ event.time }} · {{ $t('perf.lifecycle.' + event.scope) }} ·
+                      {{ $t('perf.lifecycle.' + event.state) }}
+                      <code v-if="event.code">{{ event.code }}</code>
+                    </li>
+                  </ul>
+                </section>
+                <div v-if="perfSummary?.key === [route.params.resultId, c['case'].id, d.id].join('-')" aria-live="polite">
+                  <p v-if="perfSummary.error">{{ $t('perf.readError') }}</p>
+                  <template v-else>
+                    <strong>{{ $t('perf.reportCount', { count: perfSummary.total }) }}</strong>
+                    <p v-if="perfSummary.total === 0 && perfLifecycle?.events?.length === 0">{{ $t('perf.unknownReason') }}</p>
+                    <p v-if="perfSummary.total > 0">{{ Object.entries(perfSummary.counts).map(([label, count]) => label + ' ' + count).join(' · ') }}</p>
+                    <p v-if="perfSummary.unreadable">{{ $t('perf.unreadable', { count: perfSummary.unreadable }) }}</p>
+                  </template>
+                </div>
                 <android-perf-chart
                   v-if="d.platform === 1"
                   :ref="

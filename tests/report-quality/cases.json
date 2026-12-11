@@ -1,0 +1,438 @@
+[
+  {
+    "report": 11,
+    "case": 1,
+    "platform": "Android",
+    "functional": "passed",
+    "records": []
+  },
+  {
+    "report": 11,
+    "case": 2,
+    "platform": "Android",
+    "functional": "passed",
+    "records": [
+      {
+        "system": {
+          "memInfo": {
+            "timeStamp": 1797002678918,
+            "swapFree": 3497521152,
+            "memFree": 703893504,
+            "memUsage": 3332726784,
+            "memTotal": 5753860096,
+            "swapTotal": 4294963200,
+            "memBuffers": 4079616,
+            "memCached": 1713160192
+          }
+        }
+      },
+      {
+        "system": {
+          "memInfo": {
+            "timeStamp": 1797002679913,
+            "swapFree": 3497521152,
+            "memFree": 701546496,
+            "memUsage": 3335000064,
+            "memTotal": 5753860096,
+            "swapTotal": 4294963200,
+            "memBuffers": 4079616,
+            "memCached": 1713233920
+          }
+        }
+      },
+      {
+        "process": {
+          "cpuInfo": {
+            "cpuUtilization": 1,
+            "timeStamp": 1797002679941
+          }
+        }
+      },
+      {
+        "process": {
+          "memInfo": {
+            "timeStamp": 1797002679994,
+            "phyRSS": 243472,
+            "vmRSS": 7485192,
+            "totalPSS": 68854
+          }
+        }
+      },
+      {
+        "process": {
+          "threadInfo": {
+            "timeStamp": 1797002680941,
+            "threadCount": 62
+          }
+        }
+      },
+      {
+        "process": {
+          "memInfo": {
+            "timeStamp": 1797002680996,
+            "phyRSS": 243848,
+            "vmRSS": 7450320,
+            "totalPSS": 69190
+          }
+        }
+      },
+      {
+        "system": {
+          "memInfo": {
+            "timeStamp": 1797002681911,
+            "swapFree": 3497783296,
+            "memFree": 699109376,
+            "memUsage": 3336560640,
+            "memTotal": 5753860096,
+            "swapTotal": 4294963200,
+            "memBuffers": 4079616,
+            "memCached": 1714110464
+          }
+        }
+      },
+      {
+        "process": {
+          "cpuInfo": {
+            "cpuUtilization": 4,
+            "timeStamp": 1797002681942
+          }
+        }
+      },
+      {
+        "process": {
+          "memInfo": {
+            "timeStamp": 1797002682002,
+            "phyRSS": 244880,
+            "vmRSS": 7411472,
+            "totalPSS": 69629
+          }
+        }
+      },
+      {
+        "system": {
+          "memInfo": {
+            "timeStamp": 1797002682912,
+            "swapFree": 3498045440,
+            "memFree": 699498496,
+            "memUsage": 3336171520,
+            "memTotal": 5753860096,
+            "swapTotal": 4294963200,
+            "memBuffers": 4079616,
+            "memCached": 1714110464
+          }
+        }
+      },
+      {
+        "process": {
+          "cpuInfo": {
+            "cpuUtilization": 3,
+            "timeStamp": 1797002682950
+          }
+        }
+      },
+      {
+        "process": {
+          "memInfo": {
+            "timeStamp": 1797002683003,
+            "phyRSS": 247376,
+            "vmRSS": 7436868,
+            "totalPSS": 70160
+          }
+        }
+      },
+      {
+        "system": {
+          "cpuInfo": {
+            "cpu6": {
+              "timeStamp": 1797002683942,
+              "cpuUsage": 2.3021584,
+              "system": 0.096209355,
+              "idle": 6.5326147,
+              "steal": 0,
+              "softIrq": 0,
+              "irq": 0,
+              "guest": 0,
+              "iowait": 0,
+              "user": 0.05772561,
+              "nice": 0
+            },
+            "cpu7": {
+              "timeStamp": 1797002683942,
+              "cpuUsage": 7.4074073,
+              "system": 0.17123288,
+              "idle": 5.857967,
+              "steal": 0,
+              "softIrq": 0,
+              "irq": 0,
+              "guest": 0,
+              "iowait": 0,
+              "user": 0.29740447,
+              "nice": 0
+            },
+            "cpu4": {
+              "timeStamp": 1797002683942,
+              "cpuUsage": 5.316092,
+              "system": 0.22219752,
+              "idle": 7.3214083,
+              "steal": 0,
+              "softIrq": 0,
+              "irq": 0,
+              "guest": 0,
+              "iowait": 0,
+              "user": 0.1444284,
+              "nice": 0.044439506
+            },
+            "cpu5": {
+              "timeStamp": 1797002683942,
+              "cpuUsage": 3.8681946,
+              "system": 0.14434478,
+              "idle": 6.9182386,
+              "steal": 0,
+              "softIrq": 0,
+              "irq": 0,
+              "guest": 0,
+              "iowait": 0,
+              "user": 0.123724096,
+              "nice": 0.010310342
+            },
+            "cpu2": {
+              "timeStamp": 1797002683942,
+              "cpuUsage": 8.115942,
+              "system": 0.36779192,
+              "idle": 8.327861,
+              "steal": 0,
+              "softIrq": 0,
+              "irq": 0,
+              "guest": 0,
+              "iowait": 0,
+              "user": 0.35465652,
+              "nice": 0.013135426
+            },
+            "cpu3": {
+              "timeStamp": 1797002683942,
+              "cpuUsage": 7.947977,
+              "system": 0.3732691,
+              "idle": 7.6700783,
+              "steal": 0,
+              "softIrq": 0,
+              "irq": 0,
+              "guest": 0,
+              "iowait": 0,
+              "user": 0.2167369,
+              "nice": 0.072245635
+            },
+            "cpu0": {
+              "timeStamp": 1797002683942,
+              "cpuUsage": 9.606987,
+              "system": 0.6096583,
+              "idle": 9.9630995,
+              "steal": 0,
+              "softIrq": 0,
+              "irq": 0,
+              "guest": 0,
+              "iowait": 0,
+              "user": 0.40109098,
+              "nice": 0.04813092
+            },
+            "cpu1": {
+              "timeStamp": 1797002683942,
+              "cpuUsage": 10.57971,
+              "system": 0.49111658,
+              "idle": 8.912321,
+              "steal": 0,
+              "softIrq": 0,
+              "irq": 0,
+              "guest": 0,
+              "iowait": 0.014444605,
+              "user": 0.5344504,
+              "nice": 0.014444605
+            },
+            "cpu": {
+              "timeStamp": 1797002683942,
+              "cpuUsage": 6.8337536,
+              "system": 3.4619548,
+              "idle": 93.166245,
+              "steal": 0,
+              "softIrq": 0.018031014,
+              "irq": 0,
+              "guest": 0,
+              "iowait": 0.018031014,
+              "user": 3.0472412,
+              "nice": 0.28849623
+            }
+          }
+        }
+      },
+      {
+        "process": {
+          "threadInfo": {
+            "timeStamp": 1797002683946,
+            "threadCount": 64
+          }
+        }
+      },
+      {
+        "process": {
+          "memInfo": {
+            "timeStamp": 1797002684051,
+            "phyRSS": 259168,
+            "vmRSS": 7454580,
+            "totalPSS": 75408
+          }
+        }
+      },
+      {
+        "system": {
+          "cpuInfo": {
+            "cpu6": {
+              "timeStamp": 1797002684941,
+              "cpuUsage": 3.3962264,
+              "system": 0.13508949,
+              "idle": 6.4842963,
+              "steal": 0,
+              "softIrq": 0,
+              "irq": 0,
+              "guest": 0,
+              "iowait": 0,
+              "user": 0.08443093,
+              "nice": 0.008443093
+            },
+            "cpu7": {
+              "timeStamp": 1797002684941,
+              "cpuUsage": 8.75,
+              "system": 0.18190446,
+              "idle": 5.7734895,
+              "steal": 0,
+              "softIrq": 0,
+              "irq": 0,
+              "guest": 0,
+              "iowait": 0,
+              "user": 0.3717178,
+              "nice": 0
+            },
+            "cpu4": {
+              "timeStamp": 1797002684941,
+              "cpuUsage": 6.675063,
+              "system": 0.2535843,
+              "idle": 7.2271533,
+              "steal": 0,
+              "softIrq": 0,
+              "irq": 0,
+              "guest": 0,
+              "iowait": 0,
+              "user": 0.2243246,
+              "nice": 0.039012972
+            },
+            "cpu5": {
+              "timeStamp": 1797002684941,
+              "cpuUsage": 5.0251255,
+              "system": 0.19911304,
+              "idle": 6.842248,
+              "steal": 0,
+              "softIrq": 0,
+              "irq": 0,
+              "guest": 0,
+              "iowait": 0,
+              "user": 0.15386008,
+              "nice": 0.009050593
+            },
+            "cpu2": {
+              "timeStamp": 1797002684941,
+              "cpuUsage": 10.204082,
+              "system": 0.47289506,
+              "idle": 8.119954,
+              "steal": 0,
+              "softIrq": 0,
+              "irq": 0,
+              "guest": 0,
+              "iowait": 0,
+              "user": 0.43829298,
+              "nice": 0.011534026
+            },
+            "cpu3": {
+              "timeStamp": 1797002684941,
+              "cpuUsage": 9.75919,
+              "system": 0.46516544,
+              "idle": 7.5272226,
+              "steal": 0,
+              "softIrq": 0,
+              "irq": 0,
+              "guest": 0,
+              "iowait": 0,
+              "user": 0.27487049,
+              "nice": 0.0740036
+            },
+            "cpu0": {
+              "timeStamp": 1797002684941,
+              "cpuUsage": 12.515964,
+              "system": 0.7179054,
+              "idle": 9.642455,
+              "steal": 0,
+              "softIrq": 0,
+              "irq": 0,
+              "guest": 0,
+              "iowait": 0,
+              "user": 0.6193694,
+              "nice": 0.04222973
+            },
+            "cpu1": {
+              "timeStamp": 1797002684941,
+              "cpuUsage": 13.42711,
+              "system": 0.6467157,
+              "idle": 8.584834,
+              "steal": 0,
+              "softIrq": 0,
+              "irq": 0,
+              "guest": 0,
+              "iowait": 0.0126807,
+              "user": 0.6593964,
+              "nice": 0.0126807
+            },
+            "cpu": {
+              "timeStamp": 1797002684941,
+              "cpuUsage": 8.701155,
+              "system": 4.318937,
+              "idle": 91.29884,
+              "steal": 0,
+              "softIrq": 0.015820282,
+              "irq": 0,
+              "guest": 0,
+              "iowait": 0.015820282,
+              "user": 4.0658126,
+              "nice": 0.28476506
+            }
+          }
+        }
+      },
+      {
+        "process": {
+          "cpuInfo": {
+            "cpuUtilization": 30,
+            "timeStamp": 1797002684955
+          }
+        }
+      },
+      {
+        "process": {
+          "memInfo": {
+            "timeStamp": 1797002685021,
+            "phyRSS": 262496,
+            "vmRSS": 7441784,
+            "totalPSS": 77226
+          }
+        }
+      }
+    ]
+  },
+  {
+    "report": 14,
+    "case": 3,
+    "platform": "iOS",
+    "functional": "passed",
+    "records": [],
+    "collectorEvidence": {
+      "source": "Agent stderr, 23:29:23",
+      "code": "InvalidService"
+    }
+  }
+]

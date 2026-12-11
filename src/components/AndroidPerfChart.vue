@@ -264,7 +264,7 @@ const pushSysMemData = (obj) => {
   sysMemData.xAxisData.push(getTimeStr(obj.timeStamp))
   sysMemData.memBuffersData.push(obj.memBuffers)
   sysMemData.memCached.push(obj.memCached)
-  sysMemData.memCached.push(obj.memFree)
+  sysMemData.memFree.push(obj.memFree)
   sysMemData.memTotal.push(obj.memTotal)
   sysMemData.swapFree.push(obj.swapFree)
   sysMemData.swapTotal.push(obj.swapTotal)
@@ -814,29 +814,41 @@ const printPerfMem = () => {
 const clearPerf = () => {
   procMemData = {
     xAxisData: [],
+    zoomStart: 30,
+    zoomEnd: 100,
     pssData: [],
     phyData: [],
     vmData: []
   };
   procCpuData = {
     xAxisData: [],
+    zoomStart: 30,
+    zoomEnd: 100,
     seriesData: []
   };
   sysNetworkData = {
     xAxisData: [],
+    zoomStart: 30,
+    zoomEnd: 100,
     seriesData: [],
     legendData:[]
   };
   procThreadData = {
     xAxisData: [],
+    zoomStart: 30,
+    zoomEnd: 100,
     seriesData: []
   };
   procFPSData = {
     xAxisData: [],
+    zoomStart: 30,
+    zoomEnd: 100,
     seriesData: []
   };
   sysMemData = {
     xAxisData: [],
+    zoomStart: 30,
+    zoomEnd: 100,
     memBuffersData: [],
     memCached: [],
     memFree: [],
@@ -846,6 +858,8 @@ const clearPerf = () => {
   };
   sysCpuData = {
     xAxisData: [],
+    zoomStart: 30,
+    zoomEnd: 100,
     seriesData: [],
     CpuDataLegend: [],
     SingleCpuData: [],

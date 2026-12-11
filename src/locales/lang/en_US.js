@@ -156,6 +156,25 @@ const project = {
   },
 };
 const perf = {
+  lifecycle: {
+    title: 'Collection status',
+    readError: 'Could not load collection status. Retry this tab.',
+    noEvidence: 'No collection status recorded for this run.',
+    case: 'Case',
+    system: 'Device',
+    app: 'App',
+    enabled: 'Enabled',
+    disabled: 'Disabled',
+    started: 'Collector started',
+    stopped: 'Collector stopped',
+    failed: 'Collection failed',
+    notStarted: 'Collector never started',
+    unknown: 'Unknown state',
+  },
+  reportCount: 'Performance records: {count}',
+  unknownReason: 'No samples for this case. The report provides no collection reason.',
+  readError: 'Could not load performance records. Reopen this tab to retry.',
+  unreadable: 'Unreadable records: {count}.',
   select:
     '(Optional) Click here to select the listening application process performance',
   start: 'Start',
